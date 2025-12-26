@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arefin | Data Analyst Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #009e60; /* Bangladesh Green */
+            --accent-red: #f42a41;   /* Bangladesh Red */
+            --gradient: linear-gradient(135deg, #009e60 0%, #006a4e 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- Canvas Background --- */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .logo span { color: var(--text-main); }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-red); }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 60vh;
+            margin-bottom: 6rem;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-green);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+
+        /* --- Data Cards / Grid --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: var(--accent-green); }
+
+        .card h3 { margin-bottom: 1.5rem; font-size: 1.2rem; }
+
+        /* --- Stats Row --- */
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 4rem 0;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 3rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p { color: var(--text-muted); }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-text p { margin: 0 auto 2rem; }
+            .stats-row { flex-direction: column; gap: 2rem; }
+            .hero-text h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="container">
+        <nav>
+            <div class="logo">Arefin<span>.Analyst</span></div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Turning Data into <br><span>Decisions.</span></h1>
+                <p>Hi, I'm Arefin. A Dhaka-based Data Analyst specializing in Python, SQL, and Tableau. I help Bangladeshi businesses find clarity in chaos.</p>
+                <a href="#contact" class="btn">View My Resume</a>
+            </div>
+            <div class="hero-chart">
+                <div class="card">
+                    <h3>Market Growth Analysis (BD Context)</h3>
+                    <canvas id="heroChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-row">
+            <div class="stat-item">
+                <h2>5+</h2>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h2>120+</h2>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+                <h2>$2M</h2>
+                <p>Revenue Optimized</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 style="margin-bottom: 2rem;">Technical Proficiency</h2>
+            <div class="dashboard-grid">
+                
+                <div class="card">
+                    <h3>Core Competencies</h3>
+                    <canvas id="skillsChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3>Tool Usage Frequency</h3>
+                    <canvas id="toolsChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3>Sector Impact (Dhaka)</h3>
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Arefin Data Analytics. Built By <a href="https://www.facebook.com/profile.php?id=100063808086007"><u>OcaByte</u>.</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. Background Animation (The "Canvas" Network Effect) ---
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        // Create Particle
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#009e60'; // Green dots
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+                if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 0.4) - 0.2;
+                let directionY = (Math.random() * 0.4) - 0.2;
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, '#009e60'));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + 
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = 'rgba(148, 163, 184,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        window.addEventListener('resize', 
+            function(){
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+                init();
+            }
+        );
+
+        init();
+        animate();
+
+
+        // --- 2. Chart.js Configurations (The Graphs) ---
+        
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.1)';
+
+        // Hero Chart (Line)
+        new Chart(document.getElementById('heroChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Efficiency Gain %',
+                    data: [12, 19, 15, 25, 22, 30],
+                    borderColor: '#009e60',
+                    backgroundColor: 'rgba(0, 158, 96, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+
+        // Skills Chart (Radar)
+        new Chart(document.getElementById('skillsChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Python', 'SQL', 'Excel', 'Tableau', 'PowerBI', 'ML'],
+                datasets: [{
+                    label: 'Proficiency Level',
+                    data: [90, 85, 95, 80, 75, 60],
+                    fill: true,
+                    backgroundColor: 'rgba(244, 42, 65, 0.2)', // Red tint
+                    borderColor: '#f42a41',
+                    pointBackgroundColor: '#f42a41'
+                }]
+            },
+            options: { 
+                scales: { r: { grid: { color: 'rgba(255,255,255,0.1)' }, angleLines: { color: 'rgba(255,255,255,0.1)' } } } 
+            }
+        });
+
+        // Tools Chart (Doughnut)
+        new Chart(document.getElementById('toolsChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Data Cleaning', 'Visualization', 'Forecasting', 'Reporting'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ['#009e60', '#2563eb', '#f42a41', '#f59e0b'],
+                    borderWidth: 0
+                }]
+            }
+        });
+
+        // Impact Chart (Bar)
+        new Chart(document.getElementById('impactChart'), {
+            type: 'bar',
+            data: {
+                labels: ['RMG', 'FinTech', 'Telco', 'E-com'],
+                datasets: [{
+                    label: 'Projects Delivered',
+                    data: [12, 8, 5, 15],
+                    backgroundColor: '#009e60',
+                    borderRadius: 5
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true } } }
+        });
+
+    </script>
+</body>
+</html>
